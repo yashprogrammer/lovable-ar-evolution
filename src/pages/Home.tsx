@@ -8,15 +8,23 @@ import { ProfileSection } from "@/components/sections/ProfileSection";
 import { FutureVisionSection } from "@/components/sections/FutureVisionSection";
 import { BlogPreviewSection } from "@/components/sections/BlogPreviewSection";
 import { Footer } from "@/components/sections/Footer";
+import { SectionAnimationWrapper } from "@/components/SectionAnimationWrapper";
+import { TransitionProvider, useTransition } from "@/contexts/TransitionContext";
+import { TransitionCanvas } from "@/components/TransitionCanvas";
 import ReactFullpage from '@fullpage/react-fullpage';
 
-const Home = () => {
+const HomeContent = () => {
+  const { triggerTransition } = useTransition();
+
   return (
     <div className="relative w-full min-h-screen overflow-x-hidden">
       {/* Fixed 3D Background Canvas */}
       <div className="fixed inset-0 z-0 pointer-events-none">
         <Canvas3D />
       </div>
+
+      {/* Transition Canvas - appears during section changes */}
+      <TransitionCanvas />
 
       {/* Background gradient overlay for better text readability */}
       <div className="fixed inset-0 bg-gradient-to-br from-background/60 via-background/80 to-background/60 pointer-events-none z-0" />
@@ -37,38 +45,68 @@ const Home = () => {
           'Contact'
         ]}
         showActiveTooltip={false}
-        scrollingSpeed={700}
+        scrollingSpeed={2600}
+        autoScrolling={true}
+        fitToSection={true}
+        fitToSectionDelay={600}
+        scrollBar={false}
+        easing="easeInOutCubic"
+        easingcss3="cubic-bezier(0.645, 0.045, 0.355, 1)"
         css3={true}
-        easingcss3="ease"
+        normalScrollElements=".no-scroll"
+        touchSensitivity={15}
+        bigSectionsDestination="top"
+        onLeave={(origin, destination, direction) => {
+          // Trigger the 3D model transition animation
+          triggerTransition();
+        }}
         render={({ state, fullpageApi }) => {
           return (
             <ReactFullpage.Wrapper>
               <div className="section">
-                <HeroSection />
+                <SectionAnimationWrapper>
+                  <HeroSection />
+                </SectionAnimationWrapper>
               </div>
               <div className="section">
-                <PurposeSection />
+                <SectionAnimationWrapper>
+                  <PurposeSection />
+                </SectionAnimationWrapper>
               </div>
               <div className="section">
-                <SolutionsSection />
+                <SectionAnimationWrapper>
+                  <SolutionsSection />
+                </SectionAnimationWrapper>
               </div>
               <div className="section">
-                <AcademicResearchSection />
+                <SectionAnimationWrapper>
+                  <AcademicResearchSection />
+                </SectionAnimationWrapper>
               </div>
               <div className="section">
-                <WhoWeAreSection />
+                <SectionAnimationWrapper>
+                  <WhoWeAreSection />
+                </SectionAnimationWrapper>
               </div>
               <div className="section">
-                <ProfileSection />
+                <SectionAnimationWrapper>
+                  <ProfileSection />
+                </SectionAnimationWrapper>
               </div>
               <div className="section">
-                <FutureVisionSection />
+                <SectionAnimationWrapper>
+                  <FutureVisionSection />
+                </SectionAnimationWrapper>
               </div>
               <div className="section">
-                <BlogPreviewSection />
+                <SectionAnimationWrapper>
+                  <BlogPreviewSection />
+                </SectionAnimationWrapper>
               </div>
               <div className="section">
-                <Footer />
+                <SectionAnimationWrapper>
+                  <Footer />
+                </SectionAnimationWrapper>
               </div>
             </ReactFullpage.Wrapper>
           );
@@ -78,5 +116,12 @@ const Home = () => {
   );
 };
 
-export default Home;
+const Home = () => {
+  return (
+    <TransitionProvider>
+      <HomeContent />
+    </TransitionProvider>
+  );
+};
 
+export default Home;
