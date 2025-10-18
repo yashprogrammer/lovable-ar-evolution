@@ -1,12 +1,21 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const Welcome = () => {
   const [isVisible, setIsVisible] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     // Trigger animation immediately on mount
     setIsVisible(true);
-  }, []);
+    
+    // Navigate to home page after animation completes
+    const timer = setTimeout(() => {
+      navigate('/home');
+    }, 2000); // 2 seconds to enjoy the welcome message
+
+    return () => clearTimeout(timer);
+  }, [navigate]);
 
   return (
     <main className="relative w-full h-screen overflow-hidden bg-gradient-bg flex items-center justify-center">

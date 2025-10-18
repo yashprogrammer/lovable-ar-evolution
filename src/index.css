@@ -107,3 +107,64 @@ All colors MUST be HSL.
     @apply bg-background text-foreground;
   }
 }
+
+/* Fullpage.js Navigation Dots Styling */
+#fp-nav {
+  z-index: 100 !important;
+  margin-top: 0 !important;
+  top: 50% !important;
+  transform: translateY(-50%);
+}
+
+#fp-nav ul {
+  margin: 0 !important;
+}
+
+#fp-nav ul li {
+  margin: 20px 0 !important;
+  width: 14px !important;
+  height: 14px !important;
+}
+
+#fp-nav ul li a {
+  width: 14px !important;
+  height: 14px !important;
+  background: transparent !important;
+  border: 2px solid rgba(255, 255, 255, 0.4) !important;
+  margin: 0 !important;
+  transition: all 0.3s ease !important;
+}
+
+#fp-nav ul li a span {
+  display: none !important;
+}
+
+#fp-nav ul li a.active {
+  background: hsl(var(--primary)) !important;
+  border-color: hsl(var(--primary)) !important;
+  transform: scale(1.3);
+  box-shadow: 0 0 10px hsla(var(--primary), 0.5);
+}
+
+#fp-nav ul li:hover a {
+  background: rgba(255, 255, 255, 0.3) !important;
+  border-color: rgba(255, 255, 255, 0.8) !important;
+  transform: scale(1.2);
+}
+
+#fp-nav ul li a.active:hover {
+  background: hsl(var(--primary)) !important;
+  border-color: hsl(var(--primary)) !important;
+}
+
+/* Tooltip styling for navigation */
+#fp-nav ul li .fp-tooltip {
+  color: hsl(var(--foreground)) !important;
+  font-family: inherit !important;
+  font-size: 14px !important;
+  background: hsl(var(--card)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  padding: 4px 12px !important;
+  border-radius: 6px !important;
+  backdrop-filter: blur(10px) !important;
+}
