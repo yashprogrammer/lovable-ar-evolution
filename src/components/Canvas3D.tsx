@@ -9,7 +9,7 @@ export const Canvas3D = () => {
         <PerspectiveCamera makeDefault position={[0, 0, 10]} />
 
         {/* Lighting */}
-        <ambientLight intensity={0.5} />
+        <ambientLight intensity={1} />
         <directionalLight
           position={[10, 10, 5]}
           intensity={1.5}
